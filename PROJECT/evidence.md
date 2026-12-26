@@ -68,7 +68,7 @@ I changed the return null, because it returned nothing.
 toString(16) ensures that the input is in base 16 as text. The value doesn't change, only how it's written
 toUpperCase() makes it an upper case
 padStart(2, "0") adds 0 in front until there are 2 characters
-- Confirmation: the change appears in my repository after pushing: 
+- Confirmation: the change appears in my repository after pushing: Yes, commit 1ab5461 is visible on GitHub and lab.js shows the new return line.
  0 → 00, 5 → 05, 255 → FF, 128 → 80. This matches my initial predictions.
 
 
