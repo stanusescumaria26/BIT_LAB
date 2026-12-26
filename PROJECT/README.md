@@ -64,7 +64,7 @@ Start with **baseline**. S05, S06 and S07 also check the preceding stages; later
 
 ### My progress — complete after checking
 
-- [ ] S05: two-character hexadecimal output, tests, commit and push.
+- [X] S05: two-character hexadecimal output, tests, commit and push. I check S05 publication on GitHub after Push.
 - [ ] S06: my hypothesis, Gemini or the prepared fallback, a test of the claim, a fix, a merged PR and an updated local main branch.
 - [ ] S07: variant **[A / B]**, three custom tests, final commit, push, fresh clone and Moodle submission.
 

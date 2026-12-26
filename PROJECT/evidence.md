@@ -49,16 +49,35 @@ Salvați aceste însemnări înainte de commitul final. După ultimul push, veri
 ## EN-GB · S05
 
 - Prediction before running (input → expected result):
-- Observed result and comparison with my prediction:
+- Prediction before running (input → expected result):
+  - 0 → binary 00000000, hex 00
+  - 5 → binary 00000101, hex 05
+  - 255 → binary 11111111, hex FF
+  - Reasoning: A byte has 8 bits, and each group of 4 bits is one hex digit, so i add 0 in front when the result is too short.
+- Observed result and comparison with my prediction: 
+My values were correct, the same as in the S05 Lesson
+At local tests: Bit and Byte Lab, stage S05 the result after "Run tests" before editing is: 26 passed, 0 failed, 5 unimplemented.
+
+0: binary 00000000, hex Not implemented yet
+5: binary 00000101, hex Not implemented yet
+255: binary 11111111, hex Not implemented yet
+Comparison: The hex is not implemented yet because toHex8 is not implemented.
+After editing: 31 passed, 0 failed, 0 unimplemented. 0 → 00, 5 → 05, 255 → FF. This matches my corrected predictions.
 - What I changed in lab.js and why:
-- Confirmation: the change appears in my repository after pushing:
+I changed the return null, because it returned nothing.
+toString(16) ensures that the input is in base 16 as text. The value doesn't change, only how it's written
+toUpperCase() makes it an upper case
+padStart(2, "0") adds 0 in front until there are 2 characters
+- Confirmation: the change appears in my repository after pushing: 
+ 0 → 00, 5 → 05, 255 → FF, 128 → 80. This matches my initial predictions.
+
 
 ### What I need to resume work
 
-- My repository URL:
-- Local folder:
-- Completed stage and branch:
-- First check at the next seminar:
+- My repository URL: https://github.com/stanusescumaria26/BIT_LAB
+- Local folder: C:\Users\Laptop 1\Desktop\CSIE IE 2026-2027\BIT_Repo\BIT_LAB
+- Completed stage and branch: S05, main
+- First check at the next seminar: open this folder and run git status
 
 ## EN-GB · S06
 
