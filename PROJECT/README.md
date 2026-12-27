@@ -65,9 +65,8 @@ Start with **baseline**. S05, S06 and S07 also check the preceding stages; later
 ### My progress — complete after checking
 
 - [X] S05: two-character hexadecimal output, tests, commit and push. I check S05 publication on GitHub after Push.
-- [ ] S06: my hypothesis, Gemini or the prepared fallback, a test of the claim, a fix, a merged PR and an updated local main branch.
-To run: open PROJECT/index.html; for tests open PROJECT/tests.html and select S06.
-Fix: input 128 is now shown as signed -128. The fix is on the branch fix/signed-boundary and is not merged yet.
+- [X] S06: my hypothesis, Gemini or the prepared fallback, a test of the claim, a fix, a merged PR and an updated local main branch.
+The fix is merged into main and the S06 tests pass.
 - [ ] S07: variant **[A / B]**, three custom tests, final commit, push, fresh clone and Moodle submission.
 
 Additional instructions or limitations of my version: **[complete briefly]**.

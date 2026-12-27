@@ -117,7 +117,7 @@ After the fix (changed > to >=): 37 passed, 0 failed, 0 unimplemented. 128 gives
 Changing > to >= in asSigned8 made 128 give -128, and all S06 tests passed. 
 - My conclusion: what the results support and what they do not prove:I keep my hypothesis because the binary for 128 is correct, but its signed value is wrong. This does not prove which line causes it, and no fix has been tested yet.
 - Issue URL: https://github.com/stanusescumaria26/BIT_LAB/issues/1
-- Pull request URL: pending until the PR is created.
+- Pull request URL: [pending until the PR is created.](https://github.com/stanusescumaria26/BIT_LAB/pull/2)
 - Confirmation: I merged the PR, switched to main and pulled: I merged the PR, switched to main and pulled: pending integration check.
 - First check in S07: open BIT_LAB on main, run git status, then run the S06 tests.
 
