@@ -81,17 +81,45 @@ padStart(2, "0") adds 0 in front until there are 2 characters
 
 ## EN-GB · S06
 
-- Observed problem (input / expected / observed):
-- My hypothesis before consulting Gemini:
-- I used: Gemini / prepared fallback response:
-- One precise claim from that response:
-- What the claim predicts for my chosen test:
-- Test (input / expected / observed), before and after the fix if relevant:
-- My conclusion: what the results support and what they do not prove:
-- Issue URL:
-- Pull request URL:
-- Confirmation: I merged the PR, switched to main and pulled:
-- First check in S07:
+Firstly, I checked what i did in S05. 
+I verified in terminal that the branch is main, the working tree is clean,nothing to comit and everything is up to date.
+Run tests gives the same result 31/0/0.
+
+  My predictions for the values:
+  for signed, the leftmost bit is -128, so we add -128 when we add the powers of 2.
+  0: 00000000 = 0(signed)
+  127: 01111111 = 127(signed)
+  128: 10000000 = -128(signed)
+  129: 10000001 = -127(signed)
+  255: 11111111 = -1(signed)
+- Observed problem (input / expected / observed): 
+128/-128/128 => not correct
+The other values give the correct output when tested on PROJECT/index.html.
+When i run tests i get 34/2/0
+The rows which fail
+Signed interpretation 128     	-128       	128	            Fail
+Signed: all 256 values	        256/256 correct	       255/256; 128: 128 / -128       	Fail
+
+- My hypothesis before consulting Gemini: I suspect 128 gives the wrong result because  for unsigned values are [0,255] and for unsigned are [-128,127], but the function may consider the leftmost bit always 0. When translating the value 128, it doesnt subtract 256(the diff from 128 and -128) 
+
+My hypothesis before consultation: what i wrote above
+Observation that would contradict it: 129 has the output -127
+What I know from the run so far: it gives the wrong result for 128
+What remains to be checked: the function
+
+- I used: Gemini / prepared fallback response: prepared fallback response
+- One precise claim from that response: something is wrong, the condition might use > where it should use >=", because you can check what it means for 128
+- What the claim predicts for my chosen test: for input 128 the program shows 128, and for 129 it shows -127
+- Test (input / expected / observed), before and after the fix if relevant: 
+before: input 128, binary 10000000, expected signed -128, observed signed 128, 127 shows 127, 129 shows -127.
+S06 before the fix: 34 passed, 3 failed, 0 unimplemented. My custom test expects -128 and observes 128.
+After the fix (changed > to >=): 37 passed, 0 failed, 0 unimplemented. 128 gives -128.
+Changing > to >= in asSigned8 made 128 give -128, and all S06 tests passed. 
+- My conclusion: what the results support and what they do not prove:I keep my hypothesis because the binary for 128 is correct, but its signed value is wrong. This does not prove which line causes it, and no fix has been tested yet.
+- Issue URL: https://github.com/stanusescumaria26/BIT_LAB/issues/1
+- Pull request URL: pending until the PR is created.
+- Confirmation: I merged the PR, switched to main and pulled: I merged the PR, switched to main and pulled: pending integration check.
+- First check in S07: open BIT_LAB on main, run git status, then run the S06 tests.
 
 ## EN-GB · S07
 
