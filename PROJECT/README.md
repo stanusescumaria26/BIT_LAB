@@ -67,8 +67,8 @@ Start with **baseline**. S05, S06 and S07 also check the preceding stages; later
 - [X] S05: two-character hexadecimal output, tests, commit and push. I check S05 publication on GitHub after Push.
 - [X] S06: my hypothesis, Gemini or the prepared fallback, a test of the claim, a fix, a merged PR and an updated local main branch.
 The fix is merged into main and the S06 tests pass.
-- [ ] S07: variant **[A / B]**, three custom tests, final commit, push, fresh clone and Moodle submission.
+- [ ] S07: variant B , three custom tests, final commit, push, fresh clone and Moodle submission.
 
-Additional instructions or limitations of my version: **[complete briefly]**.
-Project source, template address: **[enter the URL shared in the course]**.
+Additional instructions or limitations of my version: S07 variant B (odd parity) is implemented; variant A (even) is not implemented.
+Project source, template address: https://github.com/antonioclim/BBS-bit-byte-starter
 Complete `evidence.md` as you work. Record the final SHA only in Moodle, after the last commit and push.

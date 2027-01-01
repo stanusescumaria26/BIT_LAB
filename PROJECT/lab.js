@@ -53,7 +53,7 @@
     }
     if (mode === 'odd') {
       // S07 B TODO: return the odd-parity bit / returnați bitul pentru paritate impară.
-      return null;
+      return 1 - ( countOnes8(u) % 2);
     }
   }
 

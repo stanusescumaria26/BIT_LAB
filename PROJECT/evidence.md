@@ -123,13 +123,31 @@ Changing > to >= in asSigned8 made 128 give -128, and all S06 tests passed.
 
 ## EN-GB · S07
 
-- Assigned variant: A (even) / B (odd):
-- Test 1, input 3 (two 1 bits): expected / observed result:
-- Test 2, input 7 (three 1 bits): expected / observed result:
-- Test 3, invalid input 256: expected / observed result:
-- Run instructions and relevant limitations (also update README):
-- If I requested AI clarification in S07: what I used and how I checked it:
-- Address of the shared template from which I created my repository:
+- Assigned variant: A (even) / B (odd): B 
+The function parityBit8 returns the parity bit. My variant is B (odd) so that means the no of 1s in the byte + the parity bit must be odd. That means for 3 => p=1, for 7 => p=0 and for 256 it should not work cause our byte 
+- Test 1, input 3 (two 1 bits): expected / observed result: 
+3 = 00000011, k=2, p=1 k+p=3(odd)
+expected 1, observed 1
+- Test 2, input 7 (three 1 bits): expected / observed result: 
+7 = 00000111, k=3, p=0 k+p=3(odd)
+expected 0, observed 0
+- Test 3, invalid input 256: expected / observed result: 
+It should give an error as our byte ranges from 0 to 255
+expected rejection, observed rejected
+If the number of 1 bits is even, my mode appends 1; if it is odd, it appends 0. The function returns only p.
+Before implementation
+First run: 38 passed, 0 failed, 7 unimplemented. My three new tests were not included.
+Second run: 39 passed, 0 failed, 9 unimplemented.
+3: unimplemented
+7: unimplemented
+256: passed (rejected)
+
+After changing the function : 48 passed, 0 failed, 0 unimplemented.
+
+
+- Run instructions and relevant limitations (also update README): Variant B (odd parity) implemented. Variant A not implemented.
+- If I requested AI clarification in S07: what I used and how I checked it: AI use: I asked Claude to explain the rule, the tests and the helper call. I wrote the return line and checked it with the S07 tests.
+- Address of the shared template from which I created my repository: https://github.com/antonioclim/BBS-bit-byte-starter
 
 Save these notes before the final commit. After the last push, check the project from a fresh clone.
 Put the final SHA and fresh-clone result in Moodle. Do not insert this file's own commit SHA here: editing it would create another version.
